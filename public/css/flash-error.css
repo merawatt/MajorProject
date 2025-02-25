@@ -1,0 +1,46 @@
+/* Container styles common to flash messages */
+.flash-msg {
+  position: fixed;
+  top: 80px;       /* Position below the navbar */
+  left: 0;
+  right: 0;
+  margin: 0 auto;  /* Centers the element horizontally */
+  z-index: 9999;
+  padding: 15px 20px;
+  width: 400px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-family: sans-serif;
+  animation: fadeIn 0.5s ease-in;
+}
+
+
+/* Reusing the same fadeIn keyframes as above */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Error-specific styling */
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Progress Bar for error flash messages */
+.alert-danger .progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background-color: #dc3545; /* red */
+  width: 100%;
+  border-radius: 0 0 8px 8px;
+  animation: shrink-error 5s linear forwards;
+}
+
+@keyframes shrink-error {
+  from { width: 100%; }
+  to   { width: 0%; }
+}

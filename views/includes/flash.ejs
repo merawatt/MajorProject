@@ -1,0 +1,25 @@
+<head>
+    <link rel="stylesheet" href="/css/flash-success.css">
+    <link rel="stylesheet" href="/css/flash-error.css">
+  </head>
+  <body>
+    <% if(success && success.length){ %>
+      <div class="alert alert-success alert-dismissible fade show col-4 offset-4 mt-3 flash-msg" role="alert">
+        <%= success %> 
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="progress-bar"></div>
+      </div>
+    <% } %>
+  
+    <% if(error && error.length){ %>
+      <div class="alert alert-danger alert-dismissible fade show col-4 offset-4 mt-3 flash-msg" role="alert">
+        <%= error %> 
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="progress-bar"></div>
+      </div>
+    <% } %>
+  
+    <script src="/js/flash-success.js"></script>
+    <script src="/js/flash-error.js"></script>
+  </body>
+  

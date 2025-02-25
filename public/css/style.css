@@ -1,0 +1,192 @@
+body {
+    background-color: rgb(200, 241, 236);
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column; 
+    min-height: 100vh; 
+}
+
+
+
+/* Navbar */
+.navbar {
+    height: 5rem;
+}
+
+.fa-compass {
+    color: rgb(230, 41, 113);
+    font-size: 2rem;
+}
+
+.nav-link {
+    color: black !important;
+    font-size: 1.2rem !important;
+}
+
+@media (max-width: 767.98px) {
+    .navbar-collapse {
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px); 
+    }
+  }
+  
+  .navbar form.d-flex .form-control {
+    width: 350px; 
+  }
+  
+
+/* Footer */
+footer {
+    background-color: #ebebeb;
+    text-align: center;
+    margin-top: auto; 
+}
+
+.f-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: #ebebeb;
+}
+
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+    margin: 0 10px;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-text {
+    width: 100%;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 10px; 
+}
+
+.footer .f-info-socials i {
+    margin: 0 10px; 
+    font-size: 1.5rem;
+}
+
+/* Cards */
+.listing-card {
+    border: none !important;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.list-links {
+    text-decoration: none;
+}
+
+/* Sticky footer utility */
+.d-flex {
+    display: flex;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.min-vh-100 {
+    min-height: 100vh;
+}
+
+.flex-grow-1 {
+    flex: 1;
+}
+
+/* Edit form */
+.sbmt-btn {
+    background-color: rgb(230, 41, 113) !important;
+    border: none !important;
+}
+
+/* Show ejs */
+.show-img {
+    height: 40vh;
+}
+
+.show-btn {
+    display: flex;
+}
+
+.no-listings-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100vw; 
+    height: 70vh;  
+    text-align: center;  
+    padding-top: 20px;  
+    margin: auto;  
+}
+
+.no-listings-message h3 {
+    font-size: 1.8rem; 
+    font-weight: 600; 
+    color: #d9534f; 
+    margin: 0; 
+    padding: 10px; 
+    word-wrap: break-word;
+}
+
+.pricing {
+    font-weight: 600; 
+    color: #333;      
+  }
+  
+.tax-toggle{
+    border: 2px solid #7e7e7e;
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: 15px 10px;
+    margin: 15px 0;
+    cursor: pointer;
+}  
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: 1rem;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .filter {
+    text-align: center;
+    margin-right: 2rem;
+    opacity: 0.7;
+    justify-content: center;
+  }
+
+  .filter:hover {
+    opacity: 1;
+  }
+
+/* Map */
+
+#map{
+    width: 80vh;
+    height: 450px;
+}

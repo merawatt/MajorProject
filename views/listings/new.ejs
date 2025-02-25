@@ -1,0 +1,63 @@
+<%- layout("/layouts/boilerplate") %>
+
+    <body>
+        <form action="/listings" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+            <div class="row">
+                <div class="col-6 offset-3">
+                    <br><br><br>
+                    <div class="mb-3">
+                        <label for="title" class="form-label"><strong>Title:</strong></label>
+                        <input type="text" name="listing[title]" id="title" class="form-control"
+                            placeholder="Enter your title here" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label"><strong>Description:</strong></label>
+                        <textarea name="listing[description]" id="description" class="form-control"
+                            placeholder="Enter your description here" rows="10" cols="15" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label"><strong>Image:</strong></label>
+                        <input 
+                            type="file" 
+                            name="image" 
+                            id="image" 
+                            class="form-control" 
+                            accept="image/*"
+                            required
+                        >
+                        <div class="invalid-feedback">
+                            Please upload an image.
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label for="price" class="form-label"><strong>Price:</strong></label>
+                            <input type="number" name="listing[price]" id="price" class="form-control"
+                                placeholder="₹ Please enter a numeric value for the price" required>
+                            <div class="invalid-feedback">Please enter a valid price !</div>
+                        </div>
+                        <div class="mb-3 col-md-6">
+                            <label for="country" class="form-label"><strong>Country:</strong></label>
+                            <input type="text" name="listing[country]" id="country" class="form-control"
+                                placeholder="Enter your country name here" required>
+                            <div class="invalid-feedback">Please enter the country name</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label"><strong>Location:</strong></label>
+                        <input type="text" name="listing[location]" id="location" class="form-control"
+                            placeholder="Enter your location here" required>
+                        <div class="invalid-feedback">Please enter the location</div>
+                    </div>
+
+
+                    <br>
+                    <button class="btn btn-dark mb-3 sbmt-btn">Submit</button>
+
+        </form>
+        </div>
+        </div>
+
