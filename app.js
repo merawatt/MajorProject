@@ -25,16 +25,26 @@ const userRouter = require("./routes/user.js");
 
 const dbUrl = process.env.ATLASDB_URL;
 
-async function main() {
-    try {
-        await mongoose.connect(dbUrl); 
-        console.log("Connected to DB");
-    } catch (err) {
-        console.error("MongoDB connection error:", err);
-    }
-}
-main();
+// async function main() {
+//     try {
+//         await mongoose.connect(dbUrl); 
+//         console.log("Connected to DB");
+//     } catch (err) {
+//         console.error("MongoDB connection error:", err);
+//     }
+// }
+// main();
 
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB Connected Successfully ");
+  } catch (error) {
+    console.error("MongoDB Connection Failed ", error);
+    process.exit(1); 
+  }
+};
+connectDB();
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -45,19 +55,23 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-const store = MongoStore.create({
-  mongoUrl: dbUrl,  
-  touchAfter: 24 * 3600,
-  crypto: { 
-    secret: process.env.SECRET},
-});
+// for deployment phase
 
-store.on("error",  (err)=> {
-  console.log("Session Store Error", err);
-});
+// const store = MongoStore.create({
+//   mongoUrl: dbUrl,  
+//   touchAfter: 24 * 3600,
+//   crypto: { 
+//     secret: process.env.SECRET},
+// }); 
+
+//  For deployment phase
+
+// store.on("error",  (err)=> {
+//   console.log("Session Store Error", err);
+// });
 
 const sessionConfig = {
-  store,
+  // store, For deployment phase
   secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,

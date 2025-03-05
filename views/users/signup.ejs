@@ -34,20 +34,5 @@
         </div>
     </div>
 
-    <script>
-        // Get the password input and eye icon
-        const passwordField = document.getElementById('password');
-        const togglePassword = document.getElementById('toggle-password');
-        const eyeIcon = document.getElementById('eye-icon');
-
-        // Toggle password visibility
-        togglePassword.addEventListener('click', function() {
-            const type = passwordField.type === 'password' ? 'text' : 'password';
-            passwordField.type = type;
-
-            // Toggle the eye icon
-            eyeIcon.classList.toggle('bi-eye');
-            eyeIcon.classList.toggle('bi-eye-slash');
-        });
-    </script>
+    <script src="/public/script.js"></script>
 </body>
