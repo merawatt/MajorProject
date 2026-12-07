@@ -1,54 +1,101 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Selecting elements for login and signup forms
+   
+  
+    const form = document.querySelector("form");
     const usernameField = document.getElementById("username");
-    const emailField = document.getElementById("email"); // Only exists in signup form
     const passwordField = document.getElementById("password");
-    const form = document.querySelector("form"); // Selects any form on the page
+    const emailField = document.getElementById("email");
   
-    if (usernameField) {
-        usernameField.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                if (emailField) {
-                    emailField.focus(); // In signup form, move to email field
-                } else {
-                    passwordField.focus(); // In login form, move to password field
-                }
-            }
-        });
+    if (!form || !usernameField || !passwordField) {
+     
+      return;
     }
+
+
   
-    // If email exists (only in signup), move to password on Enter
-    if (emailField) {
-        emailField.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                passwordField.focus();
-            }
-        });
-    }
-  
-    // If password exists, submit form on Enter
-    passwordField.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault(); // Prevent default behavior
-            console.log("Submitting form..."); // Debugging message
-            form.submit(); // Submit the form
+    // When Enter is pressed in the username field, move focus to appropriate next field
+    usernameField.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+      
+        if (emailField) {
+          // If email field exists (signup form), focus it
+      
+          emailField.focus();
+        } else {
+          // If no email field (login form), focus password field
+       
+          passwordField.focus();
         }
+      }
     });
     
+    // When Enter is pressed in the email field, move focus to password field
+    if (emailField) {
+      emailField.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+       
+          passwordField.focus();
+        }
+      });
+    }
   
-    // Password toggle feature
+    // When Enter is pressed in the password field, trigger form submission
+    passwordField.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+      
+        
+        // Get form data for debugging
+        const formData = new FormData(form);
+       
+        for (let [key, value] of formData.entries()) {
+    
+        }
+        
+        // Check if form is valid before submitting
+        if (form.checkValidity()) {
+      
+          form.submit();
+        } else {
+      
+          // Trigger validation display
+          form.classList.add('was-validated');
+        }
+      }
+    });
+
+    // Add form submit event listener for debugging
+    form.addEventListener("submit", function(e) {
+    
+      
+      // Get all form data
+      const formData = new FormData(e.target);
+   
+      for (let [key, value] of formData.entries()) {
+       
+      }
+    });
+    
+    // Handle password visibility toggle
     const togglePassword = document.getElementById("toggle-password");
     const eyeIcon = document.getElementById("eye-icon");
-  
+    
     if (togglePassword && eyeIcon) {
-        togglePassword.addEventListener("click", function () {
-            const type = passwordField.type === "password" ? "text" : "password";
-            passwordField.type = type;
-            eyeIcon.classList.toggle("bi-eye");
-            eyeIcon.classList.toggle("bi-eye-slash");
-        });
+      togglePassword.addEventListener("click", function () {
+        const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+        passwordField.setAttribute("type", type);
+        
+        // Toggle the eye icon
+        if (type === "text") {
+          eyeIcon.classList.remove("bi-eye-slash");
+          eyeIcon.classList.add("bi-eye");
+        } else {
+          eyeIcon.classList.remove("bi-eye");
+          eyeIcon.classList.add("bi-eye-slash");
+        }
+      });
     }
   });
   

@@ -1,16 +1,29 @@
-<footer class="footer bg-light">
+<footer class="footer">
     <div class="container">
-        <div class="row">
-            <div class="col-12 f-info-text text-center">
-               <strong>&copy; Homestays</strong> 
-            </div>
-            <div class="col-12 f-info-socials text-center">
-                <i class="fa-brands fa-square-facebook"></i>
-                <i class="fa-brands fa-square-instagram"></i>
-            </div>
-            <div class="col-12 f-info-links text-center">
-               <b><a href="/privacy">Privacy</a></b> 
-                <b><a href="/terms">Terms</a></b>
+        <div class="footer-shell">
+            <div class="row g-4 align-items-center">
+                <div class="col-12 col-md-4 text-center text-md-start">
+                    <p class="footer-kicker mb-2">Homestays</p>
+                    <p class="footer-copy mb-0">&copy; <%= new Date().getFullYear() %> Homestays. Comfortable stays, simpler planning.</p>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="f-info-socials">
+                        <span class="footer-social-icon" aria-hidden="true">
+                            <i class="fa-brands fa-square-facebook"></i>
+                        </span>
+                        <span class="footer-social-icon" aria-hidden="true">
+                            <i class="fa-brands fa-square-instagram"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="f-info-links">
+                        <a href="/privacy">Privacy</a>
+                        <a href="/terms">Terms</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

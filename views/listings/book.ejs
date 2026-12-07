@@ -1,0 +1,125 @@
+<%- layout("/layouts/boilerplate") %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <h1 class="display-6 fw-bold">Confirm Your Booking</h1>
+            <p class="text-secondary">Complete the details below to reserve your stay.</p>
+          </div>
+
+          <form id="booking-form" class="row g-3">
+            <input type="hidden" id="listingId" name="listingId" value="<%= listing ? listing._id : '' %>">
+
+            <div class="col-md-6">
+              <label for="guestName" class="form-label fw-semibold">Full Name</label>
+              <input type="text" id="guestName" name="guestName" class="form-control" required placeholder="Enter your name">
+            </div>
+
+            <div class="col-md-6">
+              <label for="guestEmail" class="form-label fw-semibold">Email Address</label>
+              <input type="email" id="guestEmail" name="guestEmail" class="form-control" required placeholder="Enter your email">
+            </div>
+
+            <div class="col-md-6">
+              <label for="guestPhone" class="form-label fw-semibold">Phone Number</label>
+              <input type="tel" id="guestPhone" name="guestPhone" class="form-control" required placeholder="Enter your phone number">
+            </div>
+
+            <div class="col-md-3">
+              <label for="checkIn" class="form-label fw-semibold">Check-in</label>
+              <input type="date" id="checkIn" name="checkIn" class="form-control" required>
+            </div>
+
+            <div class="col-md-3">
+              <label for="checkOut" class="form-label fw-semibold">Check-out</label>
+              <input type="date" id="checkOut" name="checkOut" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="guests" class="form-label fw-semibold">Number of Guests</label>
+              <input type="number" id="guests" name="guests" class="form-control" min="1" max="10" required value="1">
+            </div>
+
+            <div class="col-12 mt-3">
+              <button type="submit" class="btn btn-dark sbmt-btn w-100 py-2">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card mt-4 border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <h5 class="card-title mb-3">Booking Summary</h5>
+          <p class="mb-2"><strong>Listing:</strong> <%= listing ? listing.title : 'Selected listing' %></p>
+          <p class="mb-2"><strong>Price per night:</strong> ₹ <%= listing ? listing.price : 'N/A' %></p>
+          <% if (listing && listing.location) { %>
+            <p class="mb-0"><strong>Location:</strong> <%= listing.location %></p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const checkInEl = document.getElementById('checkIn');
+  const checkOutEl = document.getElementById('checkOut');
+  const today = new Date().toISOString().split('T')[0];
+  checkInEl.min = today;
+  checkOutEl.min = today;
+
+  checkInEl.addEventListener('change', function () {
+    if (!this.value) return;
+    const nextDay = new Date(this.value);
+    nextDay.setDate(nextDay.getDate() + 1);
+    const nextDateString = nextDay.toISOString().split('T')[0];
+    checkOutEl.min = nextDateString;
+    if (checkOutEl.value && checkOutEl.value <= this.value) {
+      checkOutEl.value = nextDateString;
+    }
+  });
+
+  document.getElementById('booking-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const guestName = this.guestName.value.trim();
+    const guestEmail = this.guestEmail.value.trim();
+    const guestPhone = this.guestPhone.value.trim();
+    const checkIn = this.checkIn.value;
+    const checkOut = this.checkOut.value;
+    const guests = Number(this.guests.value);
+
+    if (!guestName || !guestEmail || !guestPhone || !checkIn || !checkOut || guests < 1) {
+      alert('Please fill in all required booking details.');
+      return;
+    }
+
+    const checkInDate = new Date(checkIn);
+    const checkOutDate = new Date(checkOut);
+    if (checkOutDate <= checkInDate) {
+      alert('Check-out date must be after check-in date.');
+      return;
+    }
+
+    const bookingData = {
+      listing: {
+        _id: '<%= listing ? listing._id : '' %>',
+        title: '<%= listing ? listing.title.replace(/'/g, "\\'") : '' %>',
+        price: <%= listing ? listing.price : 0 %>,
+        location: '<%= listing ? listing.location.replace(/'/g, "\\'") : '' %>'
+      },
+      guestName,
+      guestEmail,
+      guestPhone,
+      checkIn,
+      checkOut,
+      guests
+    };
+
+    sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+    window.location.href = '/listings/payment-page';
+  });
+</script>

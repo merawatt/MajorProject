@@ -25,3 +25,4 @@ const initialize = async () => {
 };
 
 initialize();
+

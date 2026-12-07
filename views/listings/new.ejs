@@ -1,7 +1,7 @@
 <%- layout("/layouts/boilerplate") %>
 
     <body>
-        <form action="/listings" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        <form id="listing-form" enctype="multipart/form-data" class="needs-validation" novalidate>
             <div class="row">
                 <div class="col-6 offset-3">
                     <br><br><br>
@@ -55,9 +55,81 @@
 
 
                     <br>
-                    <button class="btn btn-dark mb-3 sbmt-btn">Submit</button>
+                    <button type="submit" class="btn btn-dark mb-3 sbmt-btn">Submit</button>
 
         </form>
         </div>
         </div>
+
+        <script>
+            document.getElementById('listing-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Check form validity
+                if (!this.checkValidity()) {
+                    this.classList.add('was-validated');
+                    return;
+                }
+                
+                // Show loading
+                const submitBtn = document.querySelector('.sbmt-btn');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Uploading image...';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Collect form data
+                    const formData = new FormData(this);
+                    
+                    // Upload image first
+                    const imageFile = formData.get('image');
+                    if (!imageFile || imageFile.size === 0) {
+                        alert('Please select an image');
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        return;
+                    }
+                    
+                    // Create form data for image upload
+                    const imageFormData = new FormData();
+                    imageFormData.append('image', imageFile);
+                    
+                    // Upload image to server
+                    const uploadResponse = await fetch('/listings/upload-image', {
+                        method: 'POST',
+                        body: imageFormData
+                    });
+                    
+                    if (!uploadResponse.ok) {
+                        throw new Error('Image upload failed');
+                    }
+                    
+                    const uploadResult = await uploadResponse.json();
+                    
+                    // Extract listing data
+                    const listingData = {};
+                    for (let [key, value] of formData.entries()) {
+                        if (key.startsWith('listing[')) {
+                            const fieldName = key.replace('listing[', '').replace(']', '');
+                            listingData[fieldName] = value;
+                        }
+                    }
+                    
+                    // Store form data in sessionStorage including image info
+                    sessionStorage.setItem('listingData', JSON.stringify({
+                        listing: listingData,
+                        image: uploadResult
+                    }));
+                    
+                    // Redirect to payment page
+                    window.location.href = '/listings/payment-page';
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error uploading image. Please try again.');
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        </script>
 

@@ -6,7 +6,14 @@ module.exports.signupForm = (req, res) => {
   }; 
 
  module.exports.signup = async (req, res) => {
+    console.log("Signup controller called");
+    console.log("Request body:", req.body);
+    console.log("Request method:", req.method);
+    console.log("Request URL:", req.url);
+    
     let { username, password, email } = req.body;
+    
+    console.log("Extracted data:", { username, email, password: password ? '[HIDDEN]' : 'undefined' });
 
     try {
       const existingEmail = await User.findOne({ email });

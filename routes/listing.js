@@ -21,6 +21,19 @@ router.route("/").get(wrapAsync(listingController.index)).post(
 // New route
 router.get("/new", isLoggedIn, listingController.renderNewForm);
 
+// Upload image route
+router.post("/upload-image", 
+  isLoggedIn,
+  upload.single("image"), 
+  listingController.uploadImage
+);
+
+// Payment page route
+router.get("/payment-page", isLoggedIn, listingController.renderPaymentPage);
+
+// Booking page route
+router.get("/:id/book", isLoggedIn, wrapAsync(listingController.renderBookPage));
+
 // Update route, Show route, Delete route
 
 router.route("/:id").get(wrapAsync(listingController.showListing)).put(isLoggedIn, 
@@ -32,6 +45,17 @@ router.route("/:id").get(wrapAsync(listingController.showListing)).put(isLoggedI
 wrapAsync(listingController.destroyListing)
 );
 
+// Payment route
+router.post("/payment", 
+  isLoggedIn,
+  wrapAsync(listingController.initiatePayment)
+);
+
+// Payment verification route
+router.post("/payment/verify", 
+  isLoggedIn,
+  wrapAsync(listingController.verifyPayment)
+);
 
 // Edit route
 router.get(

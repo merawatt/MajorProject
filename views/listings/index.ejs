@@ -1,114 +1,72 @@
 <%- layout("/layouts/boilerplate") %>
-  <style>
-   
-  </style>
 
-  <div class="filters">
-    <div class="filter">
-      <div> <i class="fa-solid fa-fire mt-4"></i></div>
-      <p>Trending</p>
-    </div>
-    <div class="filter">
-      <div> <i class="fa-solid fa-bed mt-4"></i></div>
-      <p>Rooms</p>
-    </div>
-    <div class="filter">
-      <div> <i class="fa-solid fa-mountain mt-4"></i></div>
-      <p>Mountain</p>
-    </div>
-    <div class="filter">
-      <div> <i class="fa-solid fa-campground mt-4"></i></div>
-      <p>Camping</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-cow mt-4"></i></div>
-      <p>Farm</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-snowflake mt-4"></i></div>
-      <p>Arctic</p>
-    </div>
-    <div class="filter">
-      <div> <i class="fa-solid fa-tree mt-4"></i></div>
-      <p>Forest</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-mug-hot mt-4"></i></div>
-      <p>Breakfast</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-person-skiing mt-4"></i></div>
-      <p>Skiing</p>
-    </div>
-    <div class="filter">
-      <div> <i class="fa-solid fa-key mt-4"></i></div>
-      <p>New</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-table-tennis-paddle-ball mt-4"></i></div>
-      <p>Sport</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-wifi mt-4"></i></div>
-      <p>Wifi</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-sailboat mt-4"></i></div>
-      <p>Boats</p>
-    </div>
-    <div class="tax-toggle mt-4">
-      <div class="form-check-reverse form-switch">
-        <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
-        <label class="form-check-label" for="flexSwitchCheckDefault">Show Total after Taxes</label>
+<!-- Filters Row -->
+<div class="filters">
+  <% const categories = [
+    { icon: "fa-fire", label: "Trending" },
+    { icon: "fa-bed", label: "Rooms" },
+    { icon: "fa-mountain", label: "Mountain" },
+    { icon: "fa-campground", label: "Camping" },
+    { icon: "fa-cow", label: "Farm" },
+    { icon: "fa-snowflake", label: "Arctic" },
+    { icon: "fa-tree", label: "Forest" },
+    { icon: "fa-mug-hot", label: "Breakfast" },
+    { icon: "fa-person-skiing", label: "Skiing" },
+    { icon: "fa-key", label: "New" },
+    { icon: "fa-table-tennis-paddle-ball", label: "Sport" },
+    { icon: "fa-wifi", label: "Wifi" },
+    { icon: "fa-sailboat", label: "Boats" }
+  ]; %>
+
+  <% categories.forEach(cat => { %>
+    <a href="/categories/<%= cat.label.toLowerCase() %>" class="text-decoration-none text-dark">
+      <div class="filter">
+        <i class="fa-solid <%= cat.icon %>"></i>
+        <p><%= cat.label %></p>
       </div>
+    </a>
+  <% }) %>
+
+  <!-- Tax Toggle -->
+  <div class="tax-toggle">
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
+      <label class="form-check-label" for="flexSwitchCheckDefault">Show Total after Taxes</label>
     </div>
   </div>
+</div>
 
-  <div class="container-fluid">
-    <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 mt-2">
-      <% if (allUsers.length> 0) { %>
-        <% allUsers.forEach(Listing=> { %>
+<!-- Listings Cards -->
+<div class="container-fluid">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 mt-2 g-4">
+    <% if (allUsers.length > 0) { %>
+      <% allUsers.forEach(Listing => { %>
+        <div class="col mb-1">
           <a href="/listings/<%= Listing._id %>" class="list-links">
-            <div class="card col listing-card">
-              <img src="<%= Listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 25rem;">
+            <div class="card listing-card h-100">
+              <img src="<%= Listing.image.url %>" class="card-img-top" alt="listing image">
               <div class="card-body">
-                <p class="card-text"><strong>
-                    <%= Listing.title %>
-                  </strong></p>
-                <span><strong>Price:</strong></span> &#8377;
-                <span class="pricing">
-                  <%= typeof Listing.price==="number" ? Listing.price.toLocaleString("en-IN") : "Not Available" %>
-
-                    / night
-                    <i class="tax-info" style="display: none;">&nbsp;+18% GST</i>
-                </span>
-                </p>
-
-
+                <p class="card-text fw-semibold mb-1"><%= Listing.title %></p>
+                <span><strong>Price:</strong> ₹<%= typeof Listing.price === "number" ? Listing.price.toLocaleString("en-IN") : "Not Available" %> / night</span>
+                <i class="tax-info d-none">&nbsp;+18% GST</i>
               </div>
-
             </div>
           </a>
-          <% }); %>
-            <% } else { %>
-              <div class="no-listings-message">
-                <h3 class="text-center text-danger">No listings found for "<%= search ? search : 'No search term' %>"
-                </h3>
-              </div>
-              <% } %>
-    </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <div class="no-listings-message text-center col-12">
+        <h3 class="text-danger">No listings found for "<%= search ? search : 'No search term' %>"</h3>
+      </div>
+    <% } %>
   </div>
+</div>
 
-  <script>
-    let taxToggle = document.getElementById("flexSwitchCheckDefault");
-    taxToggle.addEventListener("click", () => {
-      let taxInfo = document.querySelectorAll(".tax-info");
-      for (let info of taxInfo) {
-        if (info.style.display === "none") {
-          info.style.display = "inline";
-        } else {
-          info.style.display = "none";
-        }
-      }
+<!-- Tax Toggle JS -->
+<script>
+  document.getElementById("flexSwitchCheckDefault").addEventListener("change", function () {
+    document.querySelectorAll(".tax-info").forEach(el => {
+      el.classList.toggle("d-none");
     });
-  </script>
+  });
+</script>

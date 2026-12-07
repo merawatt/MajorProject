@@ -6,7 +6,7 @@ const {saveRedirectUrl} = require("../middleware.js");
 const {signupForm, signup, loginForm, login, logout} = require("../controllers/users.js");
 
 router.get("/", (req, res) => {
-  res.render("listings/index.ejs");
+  res.redirect("/listings");
 });
 
 // signup , signupForm

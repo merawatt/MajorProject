@@ -1,0 +1,168 @@
+<%- layout("/layouts/boilerplate") %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <h1 class="display-6 fw-bold">Booking Payment</h1>
+            <p class="text-secondary">Review your booking details and confirm payment.</p>
+          </div>
+
+          <div id="payment-summary" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3">
+                  <p class="mb-1 text-uppercase text-muted small">Homestay name</p>
+                  <p id="summary-listing" class="mb-0 fw-semibold"></p>
+
+                  
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3">
+                  <p class="mb-1 text-uppercase text-muted small">Location</p>
+                  <p id="summary-location" class="mb-0"></p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="border rounded-3 p-3">
+                  <p class="mb-1 text-uppercase text-muted small">Price / person</p>
+                  <p id="summary-price" class="mb-0 fw-semibold"></p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="border rounded-3 p-3">
+                  <p class="mb-1 text-uppercase text-muted small">Days</p>
+                  <p id="summary-days" class="mb-0 fw-semibold"></p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="border rounded-3 p-3">
+                  <p class="mb-1 text-uppercase text-muted small">Guests</p>
+                  <p id="summary-guests" class="mb-0 fw-semibold"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 bg-light rounded-4 mb-4">
+            <div class="card-body p-4 text-center">
+              <p class="mb-2 text-uppercase text-muted small">Total payable</p>
+              <p id="summary-total" class="fs-3 fw-bold mb-0">₹0</p>
+              <p id="per-person-total" class="text-secondary mb-0">₹0 per person</p>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button id="pay-now-btn" class="btn btn-dark sbmt-btn py-2">Pay Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  const bookingData = JSON.parse(sessionStorage.getItem('bookingData'));
+  const listingData = JSON.parse(sessionStorage.getItem('listingData'));
+  const data = bookingData || listingData;
+
+  if (!data || !data.listing) {
+    alert('No booking or listing data found. Please go back and try again.');
+    window.location.href = '/listings';
+  }
+
+  const listing = data.listing;
+  const guests = data.guests || 1;
+  const checkIn = data.checkIn ? new Date(data.checkIn) : null;
+  const checkOut = data.checkOut ? new Date(data.checkOut) : null;
+  const nights = checkIn && checkOut ? Math.max(Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24)), 1) : 1;
+  const pricePerPerson = Number(listing.price || 0);
+  const totalAmount = pricePerPerson * nights * guests;
+  const perPersonTotal = pricePerPerson * nights;
+
+  document.getElementById('summary-listing').textContent = listing.title || 'Selected listing';
+  document.getElementById('summary-location').textContent = listing.location || 'N/A';
+  document.getElementById('summary-price').textContent = `₹${pricePerPerson.toLocaleString('en-IN')}`;
+  document.getElementById('summary-days').textContent = nights;
+  document.getElementById('summary-guests').textContent = guests;
+  document.getElementById('summary-total').textContent = `₹${totalAmount.toLocaleString('en-IN')}`;
+  document.getElementById('per-person-total').textContent = `₹${perPersonTotal.toLocaleString('en-IN')} total per person`;
+
+  document.getElementById('pay-now-btn').addEventListener('click', async function () {
+    this.disabled = true;
+    this.textContent = 'Redirecting...';
+
+    try {
+      const response = await fetch('/listings/payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: totalAmount, currency: 'INR' })
+      });
+
+      const orderResponse = await response.json();
+      if (!orderResponse.order) {
+        throw new Error('Could not create payment order');
+      }
+
+      const options = {
+        key: '<%= process.env.RAZORPAY_KEY_ID %>',
+        amount: orderResponse.order.amount,
+        currency: orderResponse.order.currency,
+        name: 'Your Company',
+        description: bookingData ? `Booking for ${listing.title}` : `Payment for ${listing.title}`,
+        order_id: orderResponse.order.id,
+        handler: async function (response) {
+          const verifyPayload = {
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+            ...(bookingData ? { bookingData: data } : { listingData: data })
+          };
+
+          const verifyResponse = await fetch('/listings/payment/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(verifyPayload)
+          });
+
+          const result = await verifyResponse.json();
+          if (result.status === 'success') {
+            alert(bookingData ? 'Payment successful! Your booking is confirmed.' : 'Payment successful! Your listing has been created.');
+            window.location.href = result.redirect || '/listings';
+          } else {
+            alert('Payment verification failed!');
+            window.location.href = '/listings';
+          }
+        },
+        prefill: {
+          name: (bookingData ? data.guestName : '') || '',
+          email: (bookingData ? data.guestEmail : '') || '',
+          contact: (bookingData ? data.guestPhone : '') || ''
+        },
+        theme: { color: '#3399cc' },
+        modal: {
+          ondismiss: function () {
+            alert('Payment cancelled');
+            window.location.href = '/listings';
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.on('payment.failed', function (response) {
+        alert('Payment failed: ' + response.error.description);
+        window.location.href = '/listings';
+      });
+
+      rzp.open();
+    } catch (err) {
+      console.error(err);
+      alert('Error initiating payment. Please try again.');
+      window.location.href = '/listings';
+    }
+  });
+</script>

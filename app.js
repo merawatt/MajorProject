@@ -17,11 +17,14 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const User = require("./models/user.js");
-
-
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const paymentRouter = require("./routes/payment.js");
+
+
+
+
 
 // For deployment phase
 
@@ -56,6 +59,7 @@ app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use("/payment", paymentRouter);
 
 // for deployment phase
 
@@ -138,9 +142,8 @@ app.use("/listings/:id/reviews", reviewRouter);
 app.use("/",userRouter);
 
 // Error handling
-app.all("*", (req, res, next) => {
-  console.error(`404 Error - Page Not Found: ${req.method} ${req.originalUrl}`);
-  next(new ExpressError(404, "Page Not Found!"));
+app.use((req, res) => {
+  res.status(404).send("Not Found");
 });
 
 app.use((err, req, res, next) => {
